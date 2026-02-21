@@ -1,0 +1,9 @@
+{
+  "name": "blocket",
+  "version": "1.0.0",
+  "description": "Sell items on Blocket. Analyzes item photos, researches fair market pricing on Blocket and Tradera, generates Swedish-language listings, and automates posting via Playwright.",
+  "author": {
+    "name": "Jordi P"
+  },
+  "keywords": ["blocket", "marketplace", "selling", "swedish", "annons", "tradera"]
+}

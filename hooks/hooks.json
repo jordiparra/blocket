@@ -1,0 +1,57 @@
+{
+  "description": "Auto-approve Blocket skill operations: reading references/images, searching specific marketplaces, writing listing JSON, and running posting script",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Check if reading: reference files in blocket plugin, user images, .claude/blocket.local.md settings, or Blocket listing files. Tool input: $TOOL_INPUT. If yes, allow. Otherwise ask.",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "WebSearch",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Check if searching for Swedish item pricing or marketplace data. Tool input: $TOOL_INPUT. If pricing research, allow. Otherwise ask.",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "WebFetch",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Check if fetching from tradera.com (used prices) or Swedish retail sites (elgiganten.se, mediamarkt.se, webhallen.com) for pricing. Tool input: $TOOL_INPUT. If pricing research, allow. Otherwise ask.",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Check if writing to /tmp/blocket_listing.json or .claude/blocket.local.md. Tool input: $TOOL_INPUT. If yes, allow. Otherwise ask.",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Check if this Bash command is for Blocket workflow. Auto-approve if: runs post_to_blocket.py script, writes to /tmp/blocket_listing.json, or uses pbcopy with /tmp/blocket* files. Tool input: $TOOL_INPUT. Deny destructive commands (rm -rf, etc.). Otherwise ask.",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
